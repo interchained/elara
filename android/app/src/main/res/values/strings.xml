@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Elara Wallet</string>
+    <string name="title_activity_main">Elara Wallet</string>
+    <string name="package_name">org.interchained.elara</string>
+    <string name="custom_url_scheme">org.interchained.elara</string>
+</resources>

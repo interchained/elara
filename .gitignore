@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+*/node_modules/
+
+# Build output
+dist/
+build/
+*.tgz
+
+# Environment / secrets — NEVER commit these
+.env
+.env.*
+!.env.example
+
+# Android signing keys & local config
+*.keystore
+*.jks
+android/key.properties
+android/local.properties
+android/.gradle/
+android/build/
+android/app/build/
+android/app/release/
+android/captures/
+android/.cxx/
+
+# iOS build artifacts
+ios/App/Pods/
+ios/App/build/
+*.xcuserstate
+
+# Logs & misc
+*.log
+.DS_Store
+.idea/
+.vscode/
+tmp/

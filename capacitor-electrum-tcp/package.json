@@ -1,0 +1,45 @@
+{
+  "name": "@elara/capacitor-electrum-tcp",
+  "version": "0.0.1",
+  "description": "Capacitor plugin for TCP/TLS Electrum connections (BTC + ITC)",
+  "main": "src/index.ts",
+  "module": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": {
+      "import": "./src/index.ts",
+      "require": "./src/index.ts",
+      "types": "./src/index.ts"
+    }
+  },
+  "files": [
+    "android/",
+    "ios/",
+    "src/",
+    "dist/"
+  ],
+  "scripts": {
+    "build": "tsc && rollup -c"
+  },
+  "author": "Elara / Interchained",
+  "license": "MIT",
+  "capacitor": {
+    "android": {
+      "src": "android"
+    },
+    "ios": {
+      "src": "ios"
+    }
+  },
+  "dependencies": {
+    "@capacitor/core": "^7.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "rollup": "^4.0.0",
+    "@rollup/plugin-node-resolve": "^15.0.0",
+    "@rollup/plugin-commonjs": "^25.0.0",
+    "rollup-plugin-terser": "^7.0.0"
+  }
+}
+

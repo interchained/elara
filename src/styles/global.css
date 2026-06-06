@@ -1,0 +1,662 @@
+/**
+ * Elara Wallet - Global Styles
+ * Banking-grade clarity meets next-gen crypto power
+ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Background layers */
+  --bg-primary: #0A0E1A;
+  --bg-elevated: #151B2B;
+  --bg-card: rgba(255, 255, 255, 0.05);
+  --bg-input: rgba(255, 255, 255, 0.08);
+  
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #00F0FF 0%, #0080FF 50%, #6B3AFF 100%);
+  --gradient-accent: linear-gradient(135deg, #FF00E5 0%, #7B2FFF 100%);
+  --gradient-success: linear-gradient(135deg, #00FF94 0%, #00D4AA 100%);
+  --gradient-warning: linear-gradient(135deg, #FFB800 0%, #FF6B00 100%);
+  --gradient-danger: linear-gradient(135deg, #FF3B5C 0%, #FF0080 100%);
+  
+  /* Text colors */
+  --text-primary: #FFFFFF;
+  --text-secondary: #8E95A5;
+  --text-tertiary: #4A5568;
+  --text-disabled: #2D3748;
+  
+  /* Semantic colors */
+  --success: #00FF94;
+  --warning: #FFB800;
+  --danger: #FF3B5C;
+  --info: #00F0FF;
+  
+  /* Borders */
+  --border-default: rgba(255, 255, 255, 0.1);
+  --border-focus: rgba(0, 240, 255, 0.3);
+  --border-error: rgba(255, 59, 92, 0.3);
+  
+  /* Spacing (8px grid) */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-xxl: 48px;
+  --spacing-xxxl: 64px;
+  
+  /* Border radius */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+  
+  /* Shadows */
+  --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.15);
+  --shadow-medium: 0 8px 24px rgba(0, 0, 0, 0.25);
+  --shadow-hard: 0 12px 40px rgba(0, 0, 0, 0.4);
+  
+  /* Glow effects */
+  --glow-primary: 0 0 20px rgba(0, 240, 255, 0.3);
+  --glow-success: 0 0 20px rgba(0, 255, 148, 0.3);
+  --glow-danger: 0 0 20px rgba(255, 59, 92, 0.3);
+  
+  /* Glass effect */
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-blur: 20px;
+  --glass-border: rgba(255, 255, 255, 0.1);
+  
+  /* Animation durations */
+  --duration-instant: 0ms;
+  --duration-quick: 150ms;
+  --duration-natural: 300ms;
+  --duration-smooth: 600ms;
+  --duration-ambient: 2000ms;
+  
+  /* Touch targets */
+  --touch-min: 44px;
+  --touch-comfortable: 52px;
+}
+
+/* Base styles */
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* Typography scale */
+.text-hero {
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.text-h1 {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+
+.text-h2 {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.text-lg {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.text-base {
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.text-sm {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.text-xs {
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* Color utilities */
+.text-primary { color: var(--text-primary); }
+.text-secondary { color: var(--text-secondary); }
+.text-tertiary { color: var(--text-tertiary); }
+.text-success { color: var(--success); }
+.text-warning { color: var(--warning); }
+.text-danger { color: var(--danger); }
+.text-info { color: var(--info); }
+
+/* Glass card effect */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+}
+
+/* Gradient button */
+.gradient-primary {
+  background: var(--gradient-primary);
+  border: none;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-medium);
+}
+
+/* Smooth transitions */
+.transition-smooth {
+  transition: all var(--duration-natural) cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.transition-spring {
+  transition: all var(--duration-natural) cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bg-card);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Selection styling */
+::selection {
+  background: rgba(0, 240, 255, 0.3);
+  color: var(--text-primary);
+}
+
+/* Focus styles (accessible) */
+:focus-visible {
+  outline: 2px solid var(--info);
+  outline-offset: 2px;
+}
+
+/* Button reset */
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Input reset */
+input {
+  font-family: inherit;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+input::placeholder {
+  color: var(--text-tertiary);
+}
+
+/* Remove spinner from number inputs */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Link reset */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Utility classes */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.gap-xs { gap: var(--spacing-xs); }
+.gap-sm { gap: var(--spacing-sm); }
+.gap-md { gap: var(--spacing-md); }
+.gap-lg { gap: var(--spacing-lg); }
+
+/* Spacing utilities */
+.p-xs { padding: var(--spacing-xs); }
+.p-sm { padding: var(--spacing-sm); }
+.p-md { padding: var(--spacing-md); }
+.p-lg { padding: var(--spacing-lg); }
+.p-xl { padding: var(--spacing-xl); }
+
+.m-xs { margin: var(--spacing-xs); }
+.m-sm { margin: var(--spacing-sm); }
+.m-md { margin: var(--spacing-md); }
+.m-lg { margin: var(--spacing-lg); }
+.m-xl { margin: var(--spacing-xl); }
+
+/* ═══════════════════════════════════════════════════════════════
+   T002 — SCROLL PERFORMANCE (Mobile WebKit + Android Chrome)
+═══════════════════════════════════════════════════════════════ */
+
+:root {
+  --bg-dark: #0d0d10;
+}
+
+/* Stacking context — keeps GPU compositing layers clean */
+.mobile-frame,
+.app-content,
+.screen-root {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* Scrollable screens — silky-smooth on iOS/Android */
+.scroll-container,
+[class*="screen-scroll"],
+[class*="-content"],
+.settings-scroll,
+.history-scroll,
+.tx-list {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  scroll-behavior: smooth;
+}
+
+/* Prevent horizontal bounce leak on mobile */
+body {
+  overscroll-behavior: none;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   T003 — GALAXY Z FOLD 7 NARROW SCREEN (max-width: 390px)
+   Folded width ≈ 374px × 904px — keep 2-col grid, tighten spacing
+═══════════════════════════════════════════════════════════════ */
+
+@media (max-width: 390px) {
+  /* Global horizontal padding shrink */
+  .screen-padding,
+  [class*="screen-content"],
+  [class*="-header"],
+  [class*="-body"],
+  .settings-content {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+
+  /* Card padding shrink */
+  .glass-card,
+  [class*="-card"],
+  [class*="-tile"] {
+    padding: 14px !important;
+  }
+
+  /* Balance headline — 20% smaller */
+  .text-hero { font-size: 38px; }
+  .balance-headline,
+  [class*="balance-amount"] {
+    font-size: clamp(28px, 9vw, 36px) !important;
+  }
+
+  /* BottomNav tighter on narrow */
+  .bottom-nav {
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+  }
+  .nav-item {
+    width: 60px !important;
+    height: 50px !important;
+    gap: 3px !important;
+  }
+  .ni-label {
+    font-size: 8px !important;
+    letter-spacing: 0.4px !important;
+  }
+  .orb-zone {
+    width: 64px !important;
+  }
+
+  /* Action grid — maintain 2-col, reduce gap */
+  [class*="action-grid"],
+  [class*="grid-2col"] {
+    gap: 8px !important;
+  }
+
+  /* Holographic border narrower on small screen */
+  .holo-border  { border-width: 1px !important; }
+  .holo-border-dim { border-width: 1px !important; }
+
+  /* Screen heading */
+  .text-h1 { font-size: 26px; }
+  .text-h2 { font-size: 20px; }
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   T006 — HOLOGRAPHIC BORDER SYSTEM
+   Rotating conic-gradient using @property for smooth animation.
+   Falls back gracefully in reduced-motion / Android mode.
+═══════════════════════════════════════════════════════════════ */
+
+@property --holo-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes holo-rotate {
+  to { --holo-angle: 360deg; }
+}
+
+/* Primary — full-strength rotating border */
+.holo-border {
+  position: relative;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--bg-dark, #0d0d10), var(--bg-dark, #0d0d10)) padding-box,
+    conic-gradient(
+      from var(--holo-angle),
+      #e8a020 0%,
+      #00d4ff 20%,
+      #b44fff 40%,
+      #00ff8c 60%,
+      #ff6b35 80%,
+      #e8a020 100%
+    ) border-box;
+  animation: holo-rotate 8s linear infinite;
+  overflow: visible;
+}
+
+/* Secondary — softer, slower, for inputs/secondary cards */
+.holo-border-dim {
+  position: relative;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--bg-dark, #0d0d10), var(--bg-dark, #0d0d10)) padding-box,
+    conic-gradient(
+      from var(--holo-angle),
+      rgba(232,160,32,0.55) 0%,
+      rgba(0,212,255,0.35) 20%,
+      rgba(180,79,255,0.55) 40%,
+      rgba(0,255,140,0.35) 60%,
+      rgba(255,107,53,0.55) 80%,
+      rgba(232,160,32,0.55) 100%
+    ) border-box;
+  animation: holo-rotate 12s linear infinite;
+  overflow: visible;
+}
+
+/* Apply holo-border to key interactive surfaces */
+.glass-card { border: 2px solid transparent; }
+.glass-card,
+[class*="action-tile"],
+[class*="asset-tile"],
+[class*="primary-btn"],
+[class*="send-btn"],
+[class*="receive-btn"],
+[class*="swap-btn"],
+[class*="stake-btn"] {
+  background:
+    linear-gradient(var(--bg-dark, #0d0d10), var(--bg-dark, #0d0d10)) padding-box,
+    conic-gradient(
+      from var(--holo-angle),
+      #e8a020 0%, #00d4ff 20%, #b44fff 40%, #00ff8c 60%, #ff6b35 80%, #e8a020 100%
+    ) border-box;
+  border: 2px solid transparent;
+  animation: holo-rotate 8s linear infinite;
+}
+
+/* Input fields — softer holo on focus */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--bg-dark, #0d0d10), var(--bg-dark, #0d0d10)) padding-box,
+    conic-gradient(
+      from var(--holo-angle),
+      rgba(232,160,32,0.55) 0%, rgba(0,212,255,0.35) 25%,
+      rgba(180,79,255,0.55) 55%, rgba(232,160,32,0.55) 100%
+    ) border-box;
+  animation: holo-rotate 10s linear infinite;
+  outline: none;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   T007 — HOLOGRAPHIC FOCUS PARTICLES
+   Pure CSS burst on :active / :focus-visible (interaction-only).
+   ::before = scale burst  |  ::after = chromatic sheen sweep
+   Plays once (forwards), NOT continuous — zero idle GPU cost.
+═══════════════════════════════════════════════════════════════ */
+
+@keyframes holo-tap-burst {
+  0%   { transform: scale(0.5); opacity: 0.85; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+@keyframes holo-sheen {
+  0%   { transform: translateX(-120%) skewX(-8deg); opacity: 0; }
+  20%  { opacity: 1; }
+  100% { transform: translateX(120%)  skewX(-8deg); opacity: 0; }
+}
+
+.holo-border::before,
+[class*="action-tile"]::before,
+[class*="asset-tile"]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: conic-gradient(
+    from 0deg,
+    rgba(232,160,32,0.7), rgba(0,212,255,0.7),
+    rgba(180,79,255,0.7), rgba(0,255,140,0.7),
+    rgba(255,107,53,0.7), rgba(232,160,32,0.7)
+  );
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.5);
+  z-index: 10;
+}
+
+.holo-border::after,
+[class*="action-tile"]::after,
+[class*="asset-tile"]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(180,79,255,0.35) 30%,
+    rgba(0,212,255,0.4) 50%,
+    rgba(232,160,32,0.3) 70%,
+    transparent 100%
+  );
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-120%) skewX(-8deg);
+  z-index: 11;
+}
+
+.holo-border:active::before,
+[class*="action-tile"]:active::before,
+[class*="asset-tile"]:active::before {
+  animation: holo-tap-burst 400ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.holo-border:active::after,
+[class*="action-tile"]:active::after,
+[class*="asset-tile"]:active::after {
+  animation: holo-sheen 350ms ease-out forwards;
+}
+
+/* .holo-spark — 4 floating micro-dots per card; positioned via nth-child */
+.holo-spark {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, #e8a020 0%, transparent 70%);
+  box-shadow: 0 0 6px rgba(232,160,32,0.6);
+  animation: spark-drift 15s ease-in-out infinite alternate;
+}
+.holo-spark:nth-child(1) { top: 12%; left: 8%;  --spark-hue: 0deg;   animation-delay: 0s;  }
+.holo-spark:nth-child(2) { top: 25%; right: 6%; --spark-hue: 90deg;  animation-delay: -4s; }
+.holo-spark:nth-child(3) { bottom: 20%; left: 15%; --spark-hue: 180deg; animation-delay: -8s; }
+.holo-spark:nth-child(4) { bottom: 10%; right: 10%; --spark-hue: 270deg; animation-delay: -12s; }
+.holo-spark { filter: hue-rotate(var(--spark-hue, 0deg)); }
+
+@keyframes spark-drift {
+  0%   { transform: translateY(0) scale(1);   opacity: 0.3; }
+  100% { transform: translateY(-18px) scale(1.6); opacity: 0.9; }
+}
+
+/* Reduced-motion override for T007 — shorten to 80ms, still plays (feedback matters) */
+@media (prefers-reduced-motion: reduce) {
+  .holo-border:active::before,
+  [class*="action-tile"]:active::before,
+  [class*="asset-tile"]:active::before {
+    animation-duration: 80ms !important;
+  }
+  .holo-border:active::after,
+  [class*="action-tile"]:active::after,
+  [class*="asset-tile"]:active::after {
+    animation-duration: 80ms !important;
+  }
+  /* Kill continuous spark drift in reduced-motion */
+  .holo-spark {
+    animation: none !important;
+    opacity: 0.4 !important;
+  }
+}
+.android-motion .holo-border:active::before,
+.android-motion [class*="action-tile"]:active::before,
+.android-motion [class*="asset-tile"]:active::before {
+  animation-duration: 80ms !important;
+}
+.android-motion .holo-border:active::after,
+.android-motion [class*="action-tile"]:active::after,
+.android-motion [class*="asset-tile"]:active::after {
+  animation-duration: 80ms !important;
+}
+.android-motion .holo-spark {
+  animation: none !important;
+  opacity: 0.4 !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ANDROID LITE MODE
+   Applied via <html class="android-lite"> on low-end Android devices.
+   Goal: preserve gold/obsidian brand identity at reduced GPU cost.
+   Simplifies: backdrop-filter, rotating conic-gradients, multi-layer
+               shadows, shimmer loops, spark drift.
+   Preserves: all content, buttons, text, functional transitions.
+═══════════════════════════════════════════════════════════════ */
+
+/* Strip GPU-heavy backdrop blur */
+.android-lite *,
+.android-lite *::before,
+.android-lite *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Reduce decorative animations to single-frame, keep transitions snappy */
+.android-lite .holo-border,
+.android-lite .holo-border-dim,
+.android-lite .holo-spark,
+.android-lite [class*="shimmer"],
+.android-lite [class*="glow"] {
+  animation: none !important;
+}
+
+/* Hide floating spark particles (purely decorative) */
+.android-lite .holo-spark {
+  display: none !important;
+}
+
+/* Simplify holo-border pseudo-elements (animated sheen/burst) */
+.android-lite .holo-border::before,
+.android-lite .holo-border::after,
+.android-lite .holo-border-dim::before,
+.android-lite .holo-border-dim::after {
+  animation: none !important;
+  opacity: 0.3 !important;
+}
+
+/* Glass cards: solid dark bg instead of blur */
+.android-lite .glass-card {
+  background: rgba(16, 8, 3, 0.85) !important;
+  border: 1px solid rgba(200, 134, 10, 0.25) !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Simplify multi-layer shadows to single light shadow */
+.android-lite .holo-border,
+.android-lite .holo-border-dim {
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Flatten text shimmer gradients to static gold */
+.android-lite [class*="gradient-text"],
+.android-lite [class*="gold-text"] {
+  background: none !important;
+  -webkit-background-clip: unset !important;
+  background-clip: unset !important;
+  color: #C8860A !important;
+}
+
+/* Kill heavy filter effects on decorative elements only */
+.android-lite [class*="shimmer"],
+.android-lite [class*="glow"] {
+  filter: none !important;
+}
+
+/* Clean focus state for inputs */
+.android-lite input:focus-visible,
+.android-lite select:focus-visible,
+.android-lite textarea:focus-visible {
+  border: 1px solid #C8860A !important;
+  outline: none !important;
+}

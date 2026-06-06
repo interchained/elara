@@ -1,0 +1,1768 @@
+/* ═══════════════════════════════════════════════════════════════
+   ELARA WALLET — ANDROID ACETERNITY SKIN
+   Premium dark depth aesthetic with animated gradient borders,
+   spotlight effects, and GPU-friendly visual richness.
+   All rules scoped under .android-skin on <html>.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── CSS Custom Properties ── */
+.android-skin {
+  --as-bg-primary: #09090b;
+  --as-bg-card: rgba(12, 12, 16, 0.95);
+  --as-bg-card-hover: rgba(18, 18, 24, 0.95);
+  --as-border: rgba(255, 255, 255, 0.06);
+  --as-border-hover: rgba(255, 215, 0, 0.15);
+  --as-gold: #d4a843;
+  --as-gold-bright: #ffd700;
+  --as-gold-dim: #8b6914;
+  --as-accent-purple: rgba(120, 80, 200, 0.15);
+  --as-accent-blue: rgba(60, 120, 255, 0.08);
+  --as-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --as-shadow-2: 0 4px 12px rgba(0, 0, 0, 0.3);
+  --as-shadow-3: 0 8px 30px rgba(0, 0, 0, 0.35), 0 2px 8px rgba(0, 0, 0, 0.2);
+  --as-shadow-glow: 0 0 20px rgba(212, 168, 67, 0.08);
+  --as-radius: 16px;
+  --as-radius-sm: 12px;
+  --as-transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Global Resets for Android ── */
+.android-skin *,
+.android-skin *::before,
+.android-skin *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* ── Body / App Background ── */
+.android-skin body,
+.android-skin #app {
+  background: var(--as-bg-primary) !important;
+}
+
+/* ══════════════════════════════════════
+   ACETERNITY CARD SYSTEM
+   ══════════════════════════════════════ */
+
+.android-skin .glass,
+.android-skin .card.glass {
+  background: var(--as-bg-card) !important;
+  border: 1px solid var(--as-border) !important;
+  box-shadow: var(--as-shadow-2), var(--as-shadow-glow) !important;
+  position: relative;
+  overflow: hidden;
+  transition: border-color var(--as-transition), box-shadow var(--as-transition) !important;
+}
+
+.android-skin .glass::before,
+.android-skin .card.glass::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 215, 0, 0.2) 30%, rgba(255, 215, 0, 0.35) 50%, rgba(255, 215, 0, 0.2) 70%, transparent 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.android-skin .clickable.glass:active {
+  border-color: var(--as-border-hover) !important;
+  box-shadow: var(--as-shadow-3), 0 0 30px rgba(212, 168, 67, 0.12) !important;
+}
+
+.android-skin .elevated {
+  background: var(--as-bg-card) !important;
+  border: 1px solid var(--as-border) !important;
+  box-shadow: var(--as-shadow-2) !important;
+}
+
+/* ══════════════════════════════════════
+   ANIMATED GRADIENT BORDER — HERO CARDS
+   Used on portfolio card, premium card, etc.
+   ══════════════════════════════════════ */
+
+@keyframes as-border-rotate {
+  0% { --as-angle: 0deg; }
+  100% { --as-angle: 360deg; }
+}
+
+@property --as-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.android-skin .as-gradient-border {
+  position: relative;
+  border: none !important;
+  background: var(--as-bg-card) !important;
+  border-radius: var(--as-radius);
+  overflow: hidden;
+}
+
+.android-skin .as-gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--as-radius);
+  padding: 1px;
+  background: conic-gradient(
+    from var(--as-angle, 0deg),
+    transparent 0%,
+    rgba(255, 215, 0, 0.4) 10%,
+    transparent 20%,
+    transparent 40%,
+    rgba(212, 168, 67, 0.2) 50%,
+    transparent 60%,
+    transparent 80%,
+    rgba(255, 215, 0, 0.3) 90%,
+    transparent 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: as-border-rotate 8s linear infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.android-skin .as-gradient-border::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.3), transparent);
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* ══════════════════════════════════════
+   METEOR LINE EFFECT
+   Thin animated gradient streaks
+   ══════════════════════════════════════ */
+
+@keyframes as-meteor {
+  0% { transform: translateX(-100%) translateY(-100%); opacity: 0; }
+  5% { opacity: 1; }
+  50% { opacity: 1; }
+  100% { transform: translateX(200%) translateY(200%); opacity: 0; }
+}
+
+.android-skin .as-meteor-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 120px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.5), transparent);
+  animation: as-meteor 6s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 2;
+  transform: rotate(25deg);
+  transform-origin: 0 0;
+}
+
+.android-skin .as-meteor-line:nth-child(2) {
+  animation-delay: 3s;
+  top: auto;
+  bottom: 20%;
+  width: 80px;
+  background: linear-gradient(90deg, transparent, rgba(200, 180, 255, 0.3), transparent);
+}
+
+/* ══════════════════════════════════════
+   SPOTLIGHT / RADIAL GLOW EFFECT
+   Subtle ambient glow behind hero sections
+   ══════════════════════════════════════ */
+
+.android-skin .as-spotlight {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 168, 67, 0.06) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(40px);
+}
+
+/* ══════════════════════════════════════
+   BUTTONS — ACETERNITY STYLE
+   ══════════════════════════════════════ */
+
+.android-skin button,
+.android-skin .btn {
+  transition: all var(--as-transition) !important;
+}
+
+.android-skin .action-btn:not(.primary):not(.secondary) {
+  background: var(--as-bg-card) !important;
+  border: 1px solid var(--as-border) !important;
+  box-shadow: var(--as-shadow-1) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.android-skin .action-btn:not(.primary):not(.secondary)::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.15), transparent);
+  pointer-events: none;
+}
+
+.android-skin .action-btn:not(.primary):not(.secondary):active {
+  border-color: rgba(255, 215, 0, 0.25) !important;
+  box-shadow: var(--as-shadow-2), 0 0 15px rgba(212, 168, 67, 0.1) !important;
+}
+
+.android-skin .action-btn.primary {
+  background: linear-gradient(135deg, #FFD700 0%, #FFA500 60%, #FF8C00 100%) !important;
+  border: none !important;
+  color: #0A0808 !important;
+  box-shadow: 0 0 0 1px rgba(255, 215, 0, 0.5), 0 6px 32px rgba(255, 165, 0, 0.4), 0 2px 8px rgba(0, 0, 0, 0.4) !important;
+}
+
+.android-skin .action-btn.primary .btn-title,
+.android-skin .action-btn.primary .btn-sub,
+.android-skin .action-btn.primary .btn-icon,
+.android-skin .action-btn.primary .btn-arrow {
+  color: #0A0808 !important;
+  -webkit-text-fill-color: #0A0808 !important;
+}
+
+.android-skin .action-btn.secondary {
+  background: linear-gradient(135deg, #0F1E2E 0%, #1A2A3A 100%) !important;
+  border: 1.5px solid rgba(0, 200, 220, 0.55) !important;
+  color: #E0F8FF !important;
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.5) !important;
+}
+
+.android-skin .action-btn.secondary .btn-title,
+.android-skin .action-btn.secondary .btn-sub {
+  color: #E0F8FF !important;
+  -webkit-text-fill-color: #E0F8FF !important;
+}
+
+.android-skin .action-btn.secondary .btn-icon,
+.android-skin .action-btn.secondary .btn-arrow {
+  color: #00F0FF !important;
+  -webkit-text-fill-color: #00F0FF !important;
+}
+
+/* ══════════════════════════════════════
+   INPUT FIELDS — DARK FILL + GOLD FOCUS
+   ══════════════════════════════════════ */
+
+.android-skin input,
+.android-skin select,
+.android-skin textarea {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid var(--as-border) !important;
+  color: var(--text-primary) !important;
+  transition: border-color var(--as-transition), box-shadow var(--as-transition) !important;
+}
+
+.android-skin input:focus,
+.android-skin select:focus,
+.android-skin textarea:focus {
+  border-color: rgba(255, 215, 0, 0.4) !important;
+  box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.06), var(--as-shadow-1) !important;
+  outline: none !important;
+}
+
+/* ══════════════════════════════════════
+   HONEYCOMB BACKGROUND — ACETERNITY MESH
+   Replace honeycomb png + sparks with gradient mesh
+   ══════════════════════════════════════ */
+
+.android-skin .honeycomb-bg {
+  background-image: none !important;
+}
+
+.android-skin .honeycomb-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(120, 80, 200, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 100%, rgba(212, 168, 67, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(30, 30, 50, 0.3) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.android-skin .spark-1,
+.android-skin .spark-2,
+.android-skin .spark-3,
+.android-skin [class*="spark"] {
+  display: none !important;
+}
+
+/* ══════════════════════════════════════
+   BOTTOM NAV — ACETERNITY DOCK
+   ══════════════════════════════════════ */
+
+.android-skin .bottom-nav {
+  background: rgba(9, 9, 11, 0.95) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-image: none !important;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.4) !important;
+}
+
+.android-skin .bottom-nav::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.2), transparent);
+  pointer-events: none;
+}
+
+.android-skin .nav-item.active {
+  background: rgba(255, 215, 0, 0.06) !important;
+}
+
+.android-skin .ni-icon.active {
+  filter: drop-shadow(0 0 4px rgba(255, 215, 0, 0.3)) !important;
+}
+
+/* ══════════════════════════════════════
+   ASSET CARDS — LEFT ACCENT LINE
+   ══════════════════════════════════════ */
+
+.android-skin .asset-card {
+  background: var(--as-bg-card) !important;
+  border: 1px solid var(--as-border) !important;
+  border-left: 2px solid var(--as-gold-dim) !important;
+  box-shadow: var(--as-shadow-1) !important;
+  transition: border-color var(--as-transition) !important;
+}
+
+.android-skin .asset-card:active {
+  border-left-color: var(--as-gold) !important;
+  box-shadow: var(--as-shadow-2) !important;
+}
+
+/* ══════════════════════════════════════
+   PORTFOLIO CARD — HERO TREATMENT
+   ══════════════════════════════════════ */
+
+.android-skin .portfolio-card {
+  background: linear-gradient(165deg, rgba(18, 18, 28, 0.98) 0%, rgba(12, 12, 16, 0.98) 100%) !important;
+  border: 1px solid rgba(255, 215, 0, 0.1) !important;
+  box-shadow: var(--as-shadow-3), 0 0 40px rgba(212, 168, 67, 0.05) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.android-skin .portfolio-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--as-angle, 0deg),
+    transparent 0%,
+    rgba(255, 215, 0, 0.35) 8%,
+    transparent 16%,
+    transparent 45%,
+    rgba(212, 168, 67, 0.15) 50%,
+    transparent 55%,
+    transparent 85%,
+    rgba(255, 215, 0, 0.25) 92%,
+    transparent 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: as-border-rotate 10s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.android-skin .portfolio-card::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(ellipse at 30% 20%, rgba(212, 168, 67, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ══════════════════════════════════════
+   PROCESSING MODAL — SOLID OVERLAY
+   ══════════════════════════════════════ */
+
+.android-skin .processing-overlay {
+  background: rgba(5, 5, 8, 0.95) !important;
+}
+
+.android-skin .processing-modal {
+  background: var(--as-bg-card) !important;
+  border: 1px solid rgba(255, 215, 0, 0.15) !important;
+  box-shadow: var(--as-shadow-3) !important;
+}
+
+/* ══════════════════════════════════════
+   TOGGLE SWITCHES — GOLD ACCENT
+   ══════════════════════════════════════ */
+
+.android-skin .toggle-slider {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid var(--as-border);
+}
+
+.android-skin .toggle input:checked + .toggle-slider {
+  background-color: var(--as-gold-dim) !important;
+  border-color: var(--as-gold) !important;
+}
+
+/* ══════════════════════════════════════
+   TEXT EFFECTS — GOLD GRADIENT (STATIC)
+   ══════════════════════════════════════ */
+
+.android-skin .portfolio-value {
+  background: linear-gradient(135deg, #fff 0%, #e8d5a0 50%, #d4a843 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+}
+
+/* ══════════════════════════════════════
+   MODAL / OVERLAY BACKDROPS
+   ══════════════════════════════════════ */
+
+.android-skin .modal-overlay,
+.android-skin .scanner-overlay,
+.android-skin .pin-overlay {
+  background: rgba(5, 5, 8, 0.92) !important;
+}
+
+/* ══════════════════════════════════════
+   TOAST NOTIFICATIONS
+   ══════════════════════════════════════ */
+
+.android-skin .toast {
+  background: var(--as-bg-card) !important;
+  border: 1px solid var(--as-border) !important;
+  box-shadow: var(--as-shadow-3) !important;
+}
+
+/* ══════════════════════════════════════
+   SCROLLBAR STYLING
+   ══════════════════════════════════════ */
+
+.android-skin ::-webkit-scrollbar {
+  width: 3px;
+}
+
+.android-skin ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.android-skin ::-webkit-scrollbar-thumb {
+  background: rgba(255, 215, 0, 0.15);
+  border-radius: 4px;
+}
+
+/* ══════════════════════════════════════
+   RESPONSIVE — FOLDABLE LAYOUT SYSTEM
+   ══════════════════════════════════════ */
+
+/* Folded Samsung Z Fold (360px) + narrow phones */
+@media (max-width: 380px) {
+  .android-skin .dashboard-content,
+  .android-skin .settings-container,
+  .android-skin .send-screen,
+  .android-skin .receive-screen,
+  .android-skin .content-wrapper,
+  .android-skin .premium-content,
+  .android-skin .dashboard-pro,
+  .android-skin .backup-wallet,
+  .android-skin .restore-wallet .content-wrapper,
+  .android-skin .staking-dashboard,
+  .android-skin .history-screen,
+  .android-skin .malachi-screen,
+  .android-skin .swap-screen,
+  .android-skin .dapp-browser {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+
+  .android-skin .address-cards,
+  .android-skin .quick-actions-grid,
+  .android-skin .stats-grid,
+  .android-skin .rewards-grid {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+
+  .android-skin .market-cards,
+  .android-skin .bm-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .android-skin .phrase-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 6px !important;
+  }
+
+  .android-skin .word-bank {
+    gap: 6px !important;
+  }
+
+  .android-skin .portfolio-value {
+    font-size: clamp(28px, 8vw, 36px) !important;
+    letter-spacing: -1px !important;
+  }
+
+  .android-skin .quick-actions {
+    gap: 6px !important;
+    padding: 12px 6px !important;
+  }
+
+  .android-skin .action-btn {
+    min-height: 64px !important;
+    border-radius: 12px !important;
+    padding: 8px 4px !important;
+  }
+
+  .android-skin .action-label {
+    font-size: 9px !important;
+  }
+
+  .android-skin .section-title {
+    font-size: 11px !important;
+  }
+
+  .android-skin h1 {
+    font-size: clamp(20px, 6vw, 28px) !important;
+  }
+
+  .android-skin h2 {
+    font-size: clamp(16px, 5vw, 22px) !important;
+  }
+
+  .android-skin .address-text,
+  .android-skin .address-display,
+  .android-skin .addr-val {
+    font-size: 11px !important;
+    word-break: break-all !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  .android-skin .bottom-nav {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+
+  .android-skin .numpad {
+    gap: 8px !important;
+    max-width: 260px !important;
+  }
+
+  .android-skin .numpad-btn {
+    font-size: 20px !important;
+  }
+
+  .android-skin .lock-screen {
+    padding: 32px 16px 16px !important;
+  }
+
+  .android-skin .method-selector {
+    gap: 4px !important;
+  }
+
+  .android-skin .method-tab {
+    padding: 8px 4px !important;
+  }
+
+  .android-skin .tab-label {
+    font-size: 10px !important;
+  }
+
+  .android-skin .wallet-card {
+    padding: 12px !important;
+  }
+}
+
+/* Mid-range narrow phones (381px–599px) — gentle padding reduction */
+@media (min-width: 381px) and (max-width: 599px) {
+  .android-skin .dashboard-content,
+  .android-skin .settings-container,
+  .android-skin .send-screen,
+  .android-skin .receive-screen,
+  .android-skin .content-wrapper,
+  .android-skin .backup-wallet,
+  .android-skin .staking-dashboard,
+  .android-skin .history-screen,
+  .android-skin .swap-screen {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+
+  .android-skin .portfolio-value {
+    font-size: clamp(32px, 9vw, 42px) !important;
+  }
+}
+
+/* Unfolded Samsung Z Fold (882px) + tablets */
+@media (min-width: 600px) {
+  .android-skin .dashboard-content,
+  .android-skin .settings-container,
+  .android-skin .send-screen,
+  .android-skin .receive-screen,
+  .android-skin .staking-dashboard,
+  .android-skin .premium-screen,
+  .android-skin .premium-content,
+  .android-skin .history-screen,
+  .android-skin .asset-details-pro,
+  .android-skin .wallet-manager,
+  .android-skin .swap-screen,
+  .android-skin .malachi-screen,
+  .android-skin .backup-wallet,
+  .android-skin .restore-wallet,
+  .android-skin .dapp-browser,
+  .android-skin .welcome-screen,
+  .android-skin .create-wallet,
+  .android-skin .content-wrapper,
+  .android-skin .dashboard-pro,
+  .android-skin .lock-screen {
+    max-width: 520px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .android-skin .bottom-nav {
+    max-width: 500px !important;
+    margin: 0 auto !important;
+    border-radius: 20px 20px 0 0 !important;
+    border-left: 1px solid rgba(255, 255, 255, 0.04) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.04) !important;
+  }
+
+  .android-skin .portfolio-card {
+    max-width: 520px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .android-skin .quick-actions {
+    max-width: 520px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .android-skin .asset-card,
+  .android-skin .transaction-item,
+  .android-skin .wallet-card,
+  .android-skin .reward-stat,
+  .android-skin .msg-bubble {
+    max-width: 520px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .android-skin .header {
+    max-width: 520px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .android-skin .phrase-grid {
+    max-width: 480px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .android-skin .address-cards {
+    max-width: 520px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .android-skin .numpad {
+    max-width: 300px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}
+
+/* ══════════════════════════════════════
+   LOCK SCREEN — CLEAN PIN ENTRY
+   ══════════════════════════════════════ */
+
+.android-skin .lock-screen {
+  background: var(--as-bg-primary) !important;
+}
+
+.android-skin .lock-screen .app-name {
+  background: linear-gradient(135deg, #fff 0%, #e8d5a0 50%, #d4a843 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+}
+
+.android-skin .lock-screen .dot {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(255, 215, 0, 0.2) !important;
+}
+
+.android-skin .lock-screen .dot.filled {
+  background: var(--as-gold) !important;
+  border-color: var(--as-gold) !important;
+  box-shadow: 0 0 8px rgba(255, 215, 0, 0.3) !important;
+}
+
+.android-skin .lock-screen .numpad-btn {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+.android-skin .lock-screen .numpad-btn:active {
+  background: var(--as-gold-dim) !important;
+  border-color: var(--as-gold) !important;
+}
+
+.android-skin .lock-screen .bio-icon-btn {
+  background: rgba(255, 215, 0, 0.04) !important;
+  border-color: rgba(255, 215, 0, 0.2) !important;
+  box-shadow: 0 0 20px rgba(212, 168, 67, 0.06) !important;
+}
+
+.android-skin .lock-screen .wipe-confirm {
+  background: rgba(239, 68, 68, 0.06) !important;
+  border-color: rgba(239, 68, 68, 0.2) !important;
+}
+
+.android-skin .lock-screen .use-bio-link {
+  border-color: rgba(255, 215, 0, 0.2) !important;
+  color: var(--as-gold) !important;
+}
+
+/* (wallet-card, malachi, premium overrides moved to screen-specific sections below) */
+
+/* (staking, tx-history, backup overrides moved to screen-specific sections below) */
+
+/* ══════════════════════════════════════
+   QR CODE CARD
+   ══════════════════════════════════════ */
+
+.android-skin .qr-container {
+  background: #fff !important;
+  border-radius: var(--as-radius) !important;
+  padding: 16px !important;
+  box-shadow: var(--as-shadow-2) !important;
+}
+
+/* ══════════════════════════════════════
+   HEADERS
+   ══════════════════════════════════════ */
+
+.android-skin .header {
+  background: transparent !important;
+}
+
+.android-skin .back-button {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid var(--as-border) !important;
+  border-radius: 10px !important;
+}
+
+.android-skin .back-button:active {
+  background: rgba(255, 215, 0, 0.06) !important;
+}
+
+/* ══════════════════════════════════════
+   DISABLE ALL HEAVY EFFECTS
+   ══════════════════════════════════════ */
+
+.android-skin .holo-border,
+.android-skin .holo-border-dim {
+  border: 1px solid var(--as-border) !important;
+  box-shadow: var(--as-shadow-1) !important;
+  animation: none !important;
+}
+
+.android-skin .holo-border::before,
+.android-skin .holo-border::after,
+.android-skin .holo-border-dim::before,
+.android-skin .holo-border-dim::after {
+  display: none !important;
+}
+
+.android-skin .holo-spark {
+  display: none !important;
+}
+
+.android-skin [class*="shimmer"] {
+  animation: none !important;
+  filter: none !important;
+}
+
+/* SVG blur filters — disable on Android */
+.android-skin feGaussianBlur {
+  stdDeviation: 0 !important;
+}
+
+/* ══════════════════════════════════════
+   SECTION TITLES — SUBTLE GOLD
+   ══════════════════════════════════════ */
+
+.android-skin .section-title {
+  color: rgba(212, 168, 67, 0.6) !important;
+  letter-spacing: 1.5px !important;
+}
+
+/* ══════════════════════════════════════
+   SETTING ROWS
+   ══════════════════════════════════════ */
+
+.android-skin .setting-icon {
+  background: rgba(255, 215, 0, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.04) !important;
+}
+
+/* ══════════════════════════════════════
+   ELECTRUM SELECT DROPDOWNS
+   ══════════════════════════════════════ */
+
+.android-skin .setting-select,
+.android-skin .electrum-select {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid var(--as-border) !important;
+  border-radius: var(--as-radius-sm) !important;
+}
+
+/* ══════════════════════════════════════
+   NEWS CAROUSEL
+   ══════════════════════════════════════ */
+
+.android-skin .news-card {
+  background: var(--as-bg-card) !important;
+  border: 1px solid var(--as-border) !important;
+  box-shadow: var(--as-shadow-1) !important;
+}
+
+/* ══════════════════════════════════════
+   BADGE
+   ══════════════════════════════════════ */
+
+.android-skin .badge {
+  background: rgba(255, 215, 0, 0.08) !important;
+  border: 1px solid rgba(255, 215, 0, 0.15) !important;
+  color: var(--as-gold) !important;
+}
+
+/* ══════════════════════════════════════
+   FLOATING ORB
+   ══════════════════════════════════════ */
+
+.android-skin .oracle-orb-btn {
+  background: rgba(12, 12, 16, 0.95) !important;
+  border: 1px solid rgba(255, 215, 0, 0.2) !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4), 0 0 20px rgba(212, 168, 67, 0.08) !important;
+}
+
+/* ══════════════════════════════════════
+   SWAP SCREEN
+   ══════════════════════════════════════ */
+
+.android-skin .swap-screen {
+  background: var(--as-bg-primary) !important;
+}
+
+.android-skin .swap-section {
+  background: var(--as-bg-card) !important;
+  border: 1px solid var(--as-border) !important;
+  box-shadow: var(--as-shadow-2) !important;
+}
+
+.android-skin .swap-direction .swap-btn {
+  background: var(--as-bg-card) !important;
+  border: 1px solid rgba(255, 215, 0, 0.15) !important;
+}
+
+.android-skin .swap-screen .asset-selector {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid var(--as-border) !important;
+}
+
+.android-skin .swap-screen .asset-dropdown {
+  background: var(--as-bg-card) !important;
+  border: 1px solid var(--as-border) !important;
+  box-shadow: var(--as-shadow-3) !important;
+}
+
+.android-skin .swap-screen .asset-option.selected {
+  background: rgba(255, 215, 0, 0.06) !important;
+}
+
+/* ══════════════════════════════════════
+   DAPP BROWSER
+   ══════════════════════════════════════ */
+
+.android-skin .dapp-browser {
+  background: var(--as-bg-primary) !important;
+}
+
+.android-skin .bm-card {
+  background: var(--as-bg-card) !important;
+  border: 1px solid var(--as-border) !important;
+  box-shadow: var(--as-shadow-1) !important;
+}
+
+.android-skin .bm-card:active {
+  border-color: var(--as-border-hover) !important;
+}
+
+.android-skin .dapp-browser .search-bar {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid var(--as-border) !important;
+}
+
+.android-skin .dapp-browser .go-btn {
+  background: var(--as-gold-dim) !important;
+  color: #000 !important;
+}
+
+.android-skin .dapp-browser .modal-card {
+  background: var(--as-bg-card) !important;
+  border: 1px solid rgba(255, 215, 0, 0.15) !important;
+  box-shadow: var(--as-shadow-3) !important;
+}
+
+.android-skin .dapp-browser .modal-input {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid var(--as-border) !important;
+}
+
+.android-skin .dapp-browser .modal-confirm {
+  background: var(--as-gold) !important;
+  color: #000 !important;
+}
+
+/* ══════════════════════════════════════
+   WELCOME SCREEN
+   ══════════════════════════════════════ */
+
+.android-skin .welcome-screen {
+  background: var(--as-bg-primary) !important;
+}
+
+.android-skin .welcome-screen .btn-primary {
+  background: linear-gradient(135deg, var(--as-gold-dim), var(--as-gold)) !important;
+  border: none !important;
+  color: #000 !important;
+  box-shadow: var(--as-shadow-2), 0 0 20px rgba(212, 168, 67, 0.15) !important;
+}
+
+.android-skin .welcome-screen .btn-secondary {
+  background: var(--as-bg-card) !important;
+  border: 1px solid var(--as-border) !important;
+  color: var(--text-primary) !important;
+  box-shadow: var(--as-shadow-1) !important;
+}
+
+/* ══════════════════════════════════════
+   PRICE ALERT INPUTS
+   ══════════════════════════════════════ */
+
+.android-skin .alert-input-wrap {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid var(--as-border) !important;
+}
+
+.android-skin .alert-input-wrap:focus-within {
+  border-color: rgba(255, 215, 0, 0.3) !important;
+  box-shadow: 0 0 0 2px rgba(255, 215, 0, 0.05) !important;
+}
+
+/* ══════════════════════════════════════
+   LOADING STATES
+   ══════════════════════════════════════ */
+
+.android-skin .skeleton {
+  background: linear-gradient(90deg,
+    rgba(255, 255, 255, 0.03) 25%,
+    rgba(255, 255, 255, 0.06) 50%,
+    rgba(255, 255, 255, 0.03) 75%
+  ) !important;
+  background-size: 200% 100% !important;
+  animation: as-skeleton-pulse 1.5s ease-in-out infinite !important;
+}
+
+@keyframes as-skeleton-pulse {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ══════════════════════════════════════
+   CONFIRM / SEND BREAKDOWN
+   ══════════════════════════════════════ */
+
+.android-skin .confirm-header {
+  background: var(--as-bg-card) !important;
+  border: 1px solid var(--as-border) !important;
+  position: relative;
+  z-index: 2;
+}
+
+.android-skin .breakdown-card {
+  background: var(--as-bg-card) !important;
+  border: 1px solid var(--as-border) !important;
+}
+
+.android-skin .fee-row {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04) !important;
+}
+
+/* ══════════════════════════════════════
+   SEND SCREEN — ACETERNITY OVERRIDES
+   ══════════════════════════════════════ */
+
+.android-skin .send-screen {
+  background: var(--as-bg-primary) !important;
+}
+
+.android-skin .send-screen .input-field {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 2px solid var(--as-border) !important;
+  transition: border-color var(--as-transition), box-shadow var(--as-transition) !important;
+}
+
+.android-skin .send-screen .input-field:focus {
+  border-color: rgba(255, 215, 0, 0.4) !important;
+  box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.06), var(--as-shadow-1) !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+}
+
+.android-skin .send-screen .amount-input {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 2px solid var(--as-border) !important;
+  transition: border-color var(--as-transition), box-shadow var(--as-transition) !important;
+}
+
+.android-skin .send-screen .amount-input:focus {
+  border-color: rgba(255, 215, 0, 0.4) !important;
+  box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.06) !important;
+}
+
+.android-skin .send-screen .coin-btn.active {
+  background: rgba(255, 215, 0, 0.08) !important;
+  border-color: var(--as-gold) !important;
+  color: var(--as-gold) !important;
+}
+
+.android-skin .send-screen .fee-option {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 2px solid var(--as-border) !important;
+}
+
+.android-skin .send-screen .fee-option.active {
+  background: rgba(255, 215, 0, 0.06) !important;
+  border-color: var(--as-gold) !important;
+}
+
+.android-skin .send-screen .confirm-header {
+  background: transparent !important;
+  border: none !important;
+}
+
+.android-skin .send-screen .confirm-title {
+  background: linear-gradient(135deg, #fff 0%, #e8d5a0 50%, #d4a843 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+}
+
+.android-skin .send-screen .coin-badge {
+  background: rgba(255, 215, 0, 0.1) !important;
+  border: 1px solid rgba(255, 215, 0, 0.25) !important;
+  color: var(--as-gold) !important;
+}
+
+.android-skin .send-screen .breakdown-divider,
+.android-skin .send-screen .breakdown-divider-thick {
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+.android-skin .send-screen .total-row {
+  border-top-color: rgba(255, 215, 0, 0.15) !important;
+}
+
+.android-skin .send-screen .total-label,
+.android-skin .send-screen .total-value,
+.android-skin .send-screen .total-crypto,
+.android-skin .send-screen .total-usd {
+  color: var(--as-gold) !important;
+}
+
+.android-skin .send-screen .max-btn {
+  background: var(--as-gold) !important;
+  color: #000 !important;
+}
+
+.android-skin .send-screen [class*="shimmer"] {
+  animation: none !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+.android-skin .send-screen .qr-scanner-modal {
+  background: rgba(5, 5, 8, 0.95) !important;
+}
+
+.android-skin .send-screen .qr-scanner-container {
+  background: var(--as-bg-card) !important;
+  border: 1px solid rgba(255, 215, 0, 0.15) !important;
+  box-shadow: var(--as-shadow-3) !important;
+}
+
+.android-skin .send-screen .pin-modal-overlay {
+  background: rgba(5, 5, 8, 0.95) !important;
+}
+
+.android-skin .send-screen .pin-modal-container {
+  background: rgba(12, 12, 16, 0.98) !important;
+  border: 1px solid rgba(255, 215, 0, 0.2) !important;
+  box-shadow: var(--as-shadow-3) !important;
+}
+
+.android-skin .send-screen .pin-input {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 2px solid rgba(255, 215, 0, 0.2) !important;
+}
+
+.android-skin .send-screen .pin-input:focus {
+  border-color: var(--as-gold) !important;
+  box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.06), 0 0 20px rgba(255, 215, 0, 0.1) !important;
+}
+
+/* ══════════════════════════════════════
+   RECEIVE SCREEN — ACETERNITY OVERRIDES
+   ══════════════════════════════════════ */
+
+.android-skin .receive-screen {
+  background: var(--as-bg-primary) !important;
+}
+
+.android-skin .receive-screen .coin-btn.active {
+  background: rgba(255, 215, 0, 0.08) !important;
+  border-color: var(--as-gold) !important;
+  color: var(--as-gold) !important;
+}
+
+.android-skin .receive-screen .qr-code {
+  border: 2px solid rgba(255, 215, 0, 0.3) !important;
+  box-shadow:
+    0 0 30px rgba(212, 168, 67, 0.15),
+    0 10px 40px rgba(0, 0, 0, 0.5) !important;
+}
+
+.android-skin .receive-screen .address-text {
+  background: rgba(255, 255, 255, 0.03) !important;
+  word-break: break-all !important;
+  overflow-wrap: anywhere !important;
+  font-size: 12px !important;
+}
+
+.android-skin .receive-screen .address-index {
+  background: rgba(255, 215, 0, 0.1) !important;
+  color: var(--as-gold) !important;
+}
+
+@media (max-width: 400px) {
+  .android-skin .receive-screen .address-text {
+    font-size: 11px !important;
+    padding: 10px !important;
+    line-height: 1.5 !important;
+  }
+
+  .android-skin .receive-screen .qr-code {
+    width: 180px !important;
+    height: 180px !important;
+  }
+}
+
+/* ══════════════════════════════════════
+   BLOCKCHAIN PROCESSING MODAL — SOLID OVERLAY
+   ══════════════════════════════════════ */
+
+.android-skin .modal-overlay {
+  background: rgba(5, 5, 8, 0.97) !important;
+}
+
+.android-skin .modal-container {
+  background: rgba(12, 12, 16, 0.98) !important;
+  border: 1px solid rgba(255, 215, 0, 0.2) !important;
+  box-shadow: var(--as-shadow-3), 0 0 40px rgba(212, 168, 67, 0.06) !important;
+}
+
+.android-skin .honeycomb-pattern {
+  opacity: 0.15 !important;
+  animation: none !important;
+}
+
+.android-skin .blockchain-node {
+  filter: none !important;
+}
+
+.android-skin .gold-particle {
+  box-shadow: none !important;
+  opacity: 0.4 !important;
+}
+
+.android-skin .modal-container svg filter feGaussianBlur {
+  display: none !important;
+}
+
+/* ══════════════════════════════════════
+   WALLET MANAGER — ACETERNITY OVERRIDES
+   ══════════════════════════════════════ */
+
+.android-skin .wallet-manager {
+  background: var(--as-bg-primary) !important;
+}
+
+.android-skin .wallet-manager .spotlight {
+  display: none !important;
+}
+
+.android-skin .wallet-manager .ambient-lift {
+  display: none !important;
+}
+
+.android-skin .wallet-card {
+  background: var(--as-bg-card) !important;
+  border: 1px solid var(--as-border) !important;
+  box-shadow: var(--as-shadow-2) !important;
+  transition: border-color var(--as-transition) !important;
+}
+
+.android-skin .wallet-card.active {
+  border-color: rgba(255, 215, 0, 0.2) !important;
+  box-shadow: var(--as-shadow-2), 0 0 15px rgba(212, 168, 67, 0.08) !important;
+}
+
+.android-skin .wallet-card.active::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.3), transparent);
+  pointer-events: none;
+}
+
+.android-skin .wallet-card .active-pill {
+  background: rgba(255, 215, 0, 0.1) !important;
+  color: var(--as-gold) !important;
+}
+
+.android-skin .wallet-card .type-badge {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid var(--as-border) !important;
+}
+
+.android-skin .wallet-card .wallet-avatar.avatar-active {
+  background: rgba(255, 215, 0, 0.1) !important;
+  border-color: var(--as-gold) !important;
+}
+
+.android-skin .wallet-manager .delete-btn {
+  background: rgba(239, 68, 68, 0.06) !important;
+  border: 1px solid rgba(239, 68, 68, 0.2) !important;
+}
+
+.android-skin .wallet-manager .tip-banner {
+  background: var(--as-bg-card) !important;
+  border: 1px solid var(--as-border) !important;
+}
+
+/* ══════════════════════════════════════
+   STAKING DASHBOARD — ACETERNITY OVERRIDES
+   ══════════════════════════════════════ */
+
+.android-skin .staking-dashboard {
+  background: var(--as-bg-primary) !important;
+}
+
+.android-skin .staking-dashboard .hero {
+  background: var(--as-bg-card) !important;
+  border: 1px solid var(--as-border) !important;
+  box-shadow: var(--as-shadow-2) !important;
+}
+
+.android-skin .staking-dashboard .apy-value {
+  background: linear-gradient(135deg, #fff 0%, #e8d5a0 50%, #d4a843 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+}
+
+.android-skin .staking-dashboard .apy-badge {
+  background: rgba(255, 215, 0, 0.08) !important;
+  border: 1px solid rgba(255, 215, 0, 0.15) !important;
+  color: var(--as-gold) !important;
+}
+
+.android-skin .staking-dashboard .reward-stat {
+  background: var(--as-bg-card) !important;
+  border: 1px solid var(--as-border) !important;
+  box-shadow: var(--as-shadow-1) !important;
+}
+
+.android-skin .staking-dashboard .reward-value.claimable {
+  color: var(--as-gold) !important;
+}
+
+.android-skin .staking-dashboard .history-item {
+  background: var(--as-bg-card) !important;
+  border: 1px solid var(--as-border) !important;
+  box-shadow: var(--as-shadow-1) !important;
+}
+
+/* ══════════════════════════════════════
+   PREMIUM SCREEN — ACETERNITY OVERRIDES
+   ══════════════════════════════════════ */
+
+.android-skin .premium-screen {
+  background: var(--as-bg-primary) !important;
+}
+
+.android-skin .premium-screen .premium-active-banner {
+  background: var(--as-bg-card) !important;
+  border: 1px solid rgba(255, 215, 0, 0.2) !important;
+  box-shadow: var(--as-shadow-2), 0 0 20px rgba(212, 168, 67, 0.08) !important;
+}
+
+.android-skin .premium-screen .banner-glow {
+  display: none !important;
+}
+
+.android-skin .premium-screen .benefit-item {
+  background: var(--as-bg-card) !important;
+  border: 1px solid var(--as-border) !important;
+  box-shadow: var(--as-shadow-1) !important;
+}
+
+.android-skin .premium-screen .benefit-item.active {
+  border-color: rgba(255, 215, 0, 0.15) !important;
+}
+
+.android-skin .premium-screen .upgrade-crown {
+  color: var(--as-gold) !important;
+}
+
+.android-skin .premium-screen .back-btn {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid var(--as-border) !important;
+}
+
+/* ══════════════════════════════════════
+   TRANSACTION HISTORY — ACETERNITY OVERRIDES
+   ══════════════════════════════════════ */
+
+.android-skin .history-screen {
+  background: var(--as-bg-primary) !important;
+}
+
+.android-skin .history-screen .search-bar {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid var(--as-border) !important;
+}
+
+.android-skin .history-screen .search-input:focus {
+  border-color: rgba(255, 215, 0, 0.3) !important;
+}
+
+.android-skin .history-screen .filter-btn {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid var(--as-border) !important;
+}
+
+.android-skin .history-screen .filter-btn.active {
+  background: rgba(255, 215, 0, 0.08) !important;
+  border-color: var(--as-gold) !important;
+  color: var(--as-gold) !important;
+}
+
+.android-skin .history-screen .transaction-item {
+  background: var(--as-bg-card) !important;
+  border: 1px solid var(--as-border) !important;
+  border-left: 2px solid var(--as-gold-dim) !important;
+  box-shadow: var(--as-shadow-1) !important;
+}
+
+.android-skin .history-screen .sync-status {
+  background: rgba(255, 215, 0, 0.06) !important;
+  border: 1px solid rgba(255, 215, 0, 0.1) !important;
+}
+
+.android-skin .history-screen .refresh-btn {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid var(--as-border) !important;
+}
+
+/* ══════════════════════════════════════
+   ASSET DETAILS — ACETERNITY OVERRIDES
+   ══════════════════════════════════════ */
+
+.android-skin .asset-details-pro {
+  background: var(--as-bg-primary) !important;
+}
+
+.android-skin .asset-details-pro .price-hero {
+  background: var(--as-bg-card) !important;
+  border: 1px solid var(--as-border) !important;
+  box-shadow: var(--as-shadow-2) !important;
+}
+
+.android-skin .asset-details-pro .price-value {
+  background: linear-gradient(135deg, #fff 0%, #e8d5a0 50%, #d4a843 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+}
+
+.android-skin .asset-details-pro .holdings-card {
+  background: var(--as-bg-card) !important;
+  border: 1px solid var(--as-border) !important;
+  box-shadow: var(--as-shadow-2) !important;
+}
+
+.android-skin .asset-details-pro .holdings-badge {
+  background: rgba(255, 215, 0, 0.08) !important;
+  color: var(--as-gold) !important;
+}
+
+.android-skin .asset-details-pro .holding-value.gold {
+  color: var(--as-gold) !important;
+}
+
+.android-skin .asset-details-pro .action-btn.primary {
+  background: linear-gradient(135deg, var(--as-gold-dim), var(--as-gold)) !important;
+  border: none !important;
+  color: #000 !important;
+}
+
+.android-skin .asset-details-pro .back-btn {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid var(--as-border) !important;
+}
+
+.android-skin .asset-details-pro .live-indicator {
+  background: rgba(255, 215, 0, 0.06) !important;
+  border: 1px solid rgba(255, 215, 0, 0.15) !important;
+}
+
+.android-skin .asset-details-pro .pulse-dot {
+  background: var(--as-gold) !important;
+}
+
+/* ══════════════════════════════════════
+   MALACHI (AI CHAT) — ACETERNITY OVERRIDES
+   ══════════════════════════════════════ */
+
+.android-skin .malachi-screen {
+  background: var(--as-bg-primary) !important;
+}
+
+.android-skin .malachi-screen .header {
+  background: transparent !important;
+  border-bottom: 1px solid var(--as-border) !important;
+}
+
+.android-skin .malachi-screen .avatar-ring {
+  border-color: var(--as-gold-dim) !important;
+  box-shadow: none !important;
+  animation: none !important;
+}
+
+.android-skin .malachi-screen .market-strip {
+  background: rgba(255, 255, 255, 0.02) !important;
+  border-bottom: 1px solid var(--as-border) !important;
+}
+
+.android-skin .malachi-screen .market-card {
+  background: var(--as-bg-card) !important;
+  border: 1px solid var(--as-border) !important;
+}
+
+.android-skin .malachi-screen .market-card.shimmer-card {
+  animation: as-skeleton-pulse 1.5s ease-in-out infinite !important;
+}
+
+.android-skin .malachi-screen .msg-bubble {
+  background: var(--as-bg-card) !important;
+  border: 1px solid var(--as-border) !important;
+  box-shadow: var(--as-shadow-1) !important;
+}
+
+.android-skin .malachi-screen .msg.user .msg-bubble {
+  background: rgba(255, 215, 0, 0.06) !important;
+  border-color: rgba(255, 215, 0, 0.15) !important;
+}
+
+.android-skin .malachi-screen .input-bar {
+  background: var(--as-bg-card) !important;
+  border-top: 1px solid var(--as-border) !important;
+}
+
+.android-skin .malachi-screen .input-field {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid var(--as-border) !important;
+}
+
+.android-skin .malachi-screen .send-btn {
+  background: var(--as-gold-dim) !important;
+  color: #000 !important;
+}
+
+.android-skin .malachi-screen .news-card {
+  background: var(--as-bg-card) !important;
+  border: 1px solid var(--as-border) !important;
+}
+
+.android-skin .malachi-screen .intent-hint {
+  background: rgba(255, 215, 0, 0.04) !important;
+  border: 1px solid rgba(255, 215, 0, 0.1) !important;
+}
+
+.android-skin .malachi-screen .tool-status-bubble {
+  background: rgba(255, 215, 0, 0.04) !important;
+  border-color: rgba(255, 215, 0, 0.15) !important;
+}
+
+/* ══════════════════════════════════════
+   BACKUP WALLET — ACETERNITY OVERRIDES
+   ══════════════════════════════════════ */
+
+.android-skin .backup-wallet {
+  background: var(--as-bg-primary) !important;
+}
+
+.android-skin .backup-wallet .word-item {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid var(--as-border) !important;
+}
+
+.android-skin .backup-wallet .word-item.word-revealed {
+  border-color: rgba(255, 215, 0, 0.15) !important;
+}
+
+.android-skin .backup-wallet .word-item.word-blurred .word-text {
+  filter: blur(5px) !important;
+}
+
+.android-skin .backup-wallet .wif-section {
+  background: rgba(255, 255, 255, 0.02) !important;
+  border: 1px solid var(--as-border) !important;
+  border-radius: var(--as-radius-sm) !important;
+  padding: 12px !important;
+}
+
+.android-skin .backup-wallet .wif-key {
+  color: var(--as-gold) !important;
+  font-family: var(--font-mono) !important;
+  word-break: break-all !important;
+}
+
+.android-skin .backup-wallet .backup-tabs {
+  background: rgba(0, 0, 0, 0.3) !important;
+  border-radius: var(--as-radius-sm) !important;
+}
+
+.android-skin .backup-wallet .backup-tab.active {
+  background: rgba(255, 215, 0, 0.1) !important;
+  color: var(--as-gold) !important;
+}
+
+.android-skin .backup-wallet .pin-input-field {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 2px solid var(--as-border) !important;
+  color: var(--text-primary) !important;
+}
+
+.android-skin .backup-wallet .pin-input-field:focus {
+  border-color: rgba(255, 215, 0, 0.4) !important;
+  box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.06) !important;
+}
+
+.android-skin .backup-wallet .reveal-all-btn {
+  background: rgba(255, 215, 0, 0.06) !important;
+  border: 1px solid rgba(255, 215, 0, 0.15) !important;
+  color: var(--as-gold) !important;
+}
+
+.android-skin .backup-wallet .selected-word {
+  background: rgba(255, 215, 0, 0.06) !important;
+  border: 1px solid rgba(255, 215, 0, 0.2) !important;
+  color: var(--as-gold) !important;
+}
+
+.android-skin .backup-wallet .bank-word {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid var(--as-border) !important;
+}
+
+.android-skin .backup-wallet .bank-word.used {
+  opacity: 0.3 !important;
+}
+
+.android-skin .backup-wallet .success-message {
+  background: rgba(34, 197, 94, 0.06) !important;
+  border: 1px solid rgba(34, 197, 94, 0.2) !important;
+}
+
+.android-skin .backup-wallet .copy-warning-overlay {
+  background: rgba(5, 5, 8, 0.95) !important;
+}
+
+.android-skin .backup-wallet .copy-warning-card,
+.android-skin .copy-warning-card {
+  background: var(--as-bg-card) !important;
+  border: 1px solid rgba(255, 215, 0, 0.2) !important;
+  box-shadow: var(--as-shadow-3) !important;
+}
+
+/* ══════════════════════════════════════
+   RESTORE WALLET — ACETERNITY OVERRIDES
+   ══════════════════════════════════════ */
+
+.android-skin .restore-wallet {
+  background: var(--as-bg-primary) !important;
+}
+
+.android-skin .restore-wallet .bg-gradient {
+  background: radial-gradient(circle at 50% 20%, rgba(212, 168, 67, 0.06), transparent 50%) !important;
+}
+
+.android-skin .restore-wallet .icon-glow {
+  background: radial-gradient(circle, rgba(212, 168, 67, 0.15), transparent 70%) !important;
+  filter: blur(20px) !important;
+}
+
+.android-skin .restore-wallet .title {
+  background: linear-gradient(135deg, #fff 0%, #e8d5a0 50%, #d4a843 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+}
+
+.android-skin .restore-wallet .method-selector {
+  background: rgba(0, 0, 0, 0.3) !important;
+  border: 1px solid var(--as-border) !important;
+}
+
+.android-skin .restore-wallet .method-tab.active {
+  background: rgba(255, 215, 0, 0.1) !important;
+  border-color: rgba(255, 215, 0, 0.3) !important;
+  color: var(--as-gold) !important;
+}
+
+.android-skin .restore-wallet .seed-textarea {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 2px solid var(--as-border) !important;
+  color: var(--as-gold) !important;
+}
+
+.android-skin .restore-wallet .seed-textarea:focus {
+  border-color: rgba(255, 215, 0, 0.4) !important;
+  box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.06) !important;
+}
+
+.android-skin .restore-wallet .wif-input,
+.android-skin .restore-wallet .watch-input {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 2px solid var(--as-border) !important;
+  color: var(--as-gold) !important;
+}
+
+.android-skin .restore-wallet .wif-input:focus,
+.android-skin .restore-wallet .watch-input:focus {
+  border-color: rgba(255, 215, 0, 0.4) !important;
+  box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.06) !important;
+}
+
+.android-skin .restore-wallet .label-text {
+  color: var(--as-gold) !important;
+}
+
+.android-skin .restore-wallet .back-button {
+  background: rgba(255, 215, 0, 0.06) !important;
+  border-color: rgba(255, 215, 0, 0.2) !important;
+  color: var(--as-gold) !important;
+}
+
+.android-skin .restore-wallet .path-modal-overlay {
+  background: rgba(5, 5, 8, 0.95) !important;
+}
+
+.android-skin .restore-wallet .path-modal {
+  background: var(--as-bg-card) !important;
+  border: 1px solid rgba(255, 215, 0, 0.2) !important;
+  box-shadow: var(--as-shadow-3) !important;
+}
+
+.android-skin .restore-wallet .path-option {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid var(--as-border) !important;
+}
+
+.android-skin .restore-wallet .path-option.selected {
+  background: rgba(255, 215, 0, 0.06) !important;
+  border-color: var(--as-gold) !important;
+}
+
+.android-skin .restore-wallet .path-badge {
+  background: rgba(255, 215, 0, 0.1) !important;
+  color: var(--as-gold) !important;
+}
+
+.android-skin .restore-wallet .path-badge.empty {
+  background: rgba(255, 255, 255, 0.04) !important;
+  color: var(--text-secondary) !important;
+}
+
+/* ══════════════════════════════════════
+   CREATE WALLET — ACETERNITY OVERRIDES
+   ══════════════════════════════════════ */
+
+.android-skin .create-wallet {
+  background: var(--as-bg-primary) !important;
+}
+
+.android-skin .create-wallet .honeycomb-bg {
+  opacity: 0.15 !important;
+}
+
+.android-skin .create-wallet .hex-glow {
+  opacity: 0.3 !important;
+}
+
+.android-skin .create-wallet .particles-overlay {
+  opacity: 0.2 !important;
+}
+
+.android-skin .create-wallet .tech-badge {
+  background: rgba(255, 215, 0, 0.06) !important;
+  border: 1px solid rgba(255, 215, 0, 0.15) !important;
+  color: var(--as-gold) !important;
+}

@@ -1,0 +1,17 @@
+## Android SDK Location Configuration
+## Copy this file to "local.properties" and update the path
+
+## LINUX Example:
+# sdk.dir=/home/yourname/Android/Sdk
+
+## MAC Example:
+# sdk.dir=/Users/yourname/Library/Android/sdk
+
+## WINDOWS Example (note the double backslashes):
+# sdk.dir=C\\:\\Users\\yourname\\AppData\\Local\\Android\\Sdk
+
+## Instructions:
+## 1. Uncomment the line for your operating system
+## 2. Replace "yourname" with your actual username
+## 3. Save this file as "local.properties" (remove .example)
+## 4. Run: cd android && ./gradlew assembleDebug

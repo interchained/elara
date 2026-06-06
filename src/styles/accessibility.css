@@ -1,0 +1,220 @@
+/**
+ * Accessibility Styles for Elara Wallet
+ */
+
+/* Screen Reader Only - visually hidden but accessible to screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Skip to main content link */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--accent);
+  color: white;
+  padding: 8px 16px;
+  text-decoration: none;
+  border-radius: 0 0 8px 0;
+  z-index: 100000;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* Enhanced Focus Indicators */
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(0, 212, 255, 0.2);
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+  :root {
+    --text-primary: #ffffff;
+    --text-secondary: #e0e0e0;
+    --bg-primary: #000000;
+    --bg-secondary: #1a1a1a;
+  }
+  
+  button,
+  .card {
+    border: 2px solid currentColor;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   SMART REDUCED MOTION
+   Applies under BOTH:
+   - @media (prefers-reduced-motion: reduce)   — system opt-in
+   - .android-motion                           — Android default (programmatic)
+   
+   KILLS: expensive ambient animations (shimmer, pulse, float, holo-rotate)
+   KEEPS: functional transitions (screen fly/fade), button feedback, spinners
+───────────────────────────────────────────── */
+
+/* Shared ruleset applied via both selectors */
+@media (prefers-reduced-motion: reduce) {
+  /* Kill ambient/decorative animations by name */
+  *, *::before, *::after {
+    animation-name: none !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 80ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Re-allow short functional transitions */
+  button, a, input, select, textarea, .nav-item, .orb-float {
+    transition-duration: 120ms !important;
+  }
+
+  /* Static holographic border fallback */
+  .holo-border {
+    background:
+      linear-gradient(var(--bg-dark, #0d0d10), var(--bg-dark, #0d0d10)) padding-box,
+      linear-gradient(135deg, #e8a020 0%, #00d4ff 35%, #b44fff 65%, #e8a020 100%) border-box !important;
+    animation: none !important;
+  }
+  .holo-border-dim {
+    background:
+      linear-gradient(var(--bg-dark, #0d0d10), var(--bg-dark, #0d0d10)) padding-box,
+      linear-gradient(135deg, rgba(232,160,32,0.5) 0%, rgba(0,212,255,0.3) 50%, rgba(180,79,255,0.5) 100%) border-box !important;
+    animation: none !important;
+  }
+
+  /* Reduced-motion loading placeholders — static instead of shimmer */
+  .skeleton-shimmer,
+  [class*="shimmer"],
+  [class*="loading-bar"] {
+    animation: none !important;
+    background: rgba(255,255,255,0.06) !important;
+    opacity: 0.5 !important;
+  }
+
+  /* Keep orb-float visible but static */
+  .orb-float {
+    animation: none !important;
+    transform: translateY(-4px) !important;
+  }
+
+  /* Interaction burst OK — just shorter */
+  .holo-tap-burst { animation-duration: 80ms !important; }
+  .holo-sheen     { animation-duration: 80ms !important; }
+}
+
+/* Android programmatic class — same rules, no @media needed */
+.android-motion *, .android-motion *::before, .android-motion *::after {
+  animation-name: none !important;
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 80ms !important;
+  scroll-behavior: auto !important;
+}
+.android-motion button,
+.android-motion a,
+.android-motion input,
+.android-motion select,
+.android-motion textarea,
+.android-motion .nav-item,
+.android-motion .orb-float {
+  transition-duration: 120ms !important;
+}
+.android-motion .holo-border {
+  background:
+    linear-gradient(var(--bg-dark, #0d0d10), var(--bg-dark, #0d0d10)) padding-box,
+    linear-gradient(135deg, #e8a020 0%, #00d4ff 35%, #b44fff 65%, #e8a020 100%) border-box !important;
+  animation: none !important;
+}
+.android-motion .holo-border-dim {
+  background:
+    linear-gradient(var(--bg-dark, #0d0d10), var(--bg-dark, #0d0d10)) padding-box,
+    linear-gradient(135deg, rgba(232,160,32,0.5) 0%, rgba(0,212,255,0.3) 50%, rgba(180,79,255,0.5) 100%) border-box !important;
+  animation: none !important;
+}
+.android-motion .skeleton-shimmer,
+.android-motion [class*="shimmer"],
+.android-motion [class*="loading-bar"] {
+  animation: none !important;
+  background: rgba(255,255,255,0.06) !important;
+  opacity: 0.5 !important;
+}
+.android-motion .orb-float {
+  animation: none !important;
+  transform: translateY(-4px) !important;
+}
+.android-motion .holo-tap-burst { animation-duration: 80ms !important; }
+.android-motion .holo-sheen     { animation-duration: 80ms !important; }
+
+/* Large Text Support */
+@media (prefers-font-size: large) {
+  html {
+    font-size: 18px;
+  }
+}
+
+/* Focus Within - highlight containers when child has focus */
+.focus-within:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(0, 212, 255, 0.1);
+}
+
+/* Keyboard Navigation Helper */
+.keyboard-user *:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Loading State Accessibility */
+[aria-busy="true"] {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+/* Disabled State */
+[aria-disabled="true"],
+:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Error State */
+[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+[aria-invalid="true"]:focus {
+  outline-color: var(--danger);
+  box-shadow: 0 0 0 4px rgba(255, 51, 102, 0.2);
+}
+
+/* Success State */
+[aria-live="polite"][role="status"] {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
